@@ -27,7 +27,7 @@
                                           // 1 = real time (the product); 60 = a day passes in 24 minutes
 const char* WIFI_SSID = "Wokwi-GUEST";
 const char* WIFI_PASS = "";
-const char* MQTT_HOST = "broker.hivemq.com"; // public broker; run.py bridges it to the local Mosquitto
+const char* MQTT_HOST = "test.mosquitto.org"; // public broker; run.py bridges it to the local Mosquitto
 const uint16_t MQTT_PORT = 1883;
 const uint32_t FALLBACK_EPOCH = 1796083200UL; // 2026-12-01, used only if the time server cannot be reached
 

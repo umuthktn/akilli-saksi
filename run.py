@@ -190,7 +190,7 @@ def full():
 
 
 WOKWI_ID = "t21-mt7q4x"          # must match DEVICE_ID in wokwi/sketch.ino
-PUBLIC_BROKER = "broker.hivemq.com"
+PUBLIC_BROKER = "test.mosquitto.org"
 
 
 def _port_open(port, host="127.0.0.1"):
@@ -241,7 +241,13 @@ def system(argv):
 # The free Wokwi plan only lets the simulated ESP32 reach the internet, not this PC.
 # Only this device's topics are forwarded; settings and commands go out, data comes in.
 connection wokwi-bridge
+
+local_username device
+
+local_password test-device-pw
+
 address %s:%d
+
 remote_clientid akilli-saksi-bridge-%s
 cleansession true
 try_private false

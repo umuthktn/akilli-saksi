@@ -25,8 +25,9 @@ uses. `python run.py build` copies them here from `firmware/src/`, so never edit
 
 The free Wokwi plan lets the simulated ESP32 reach the internet, but not your PC (that
 needs the paid "Private Gateway"). So the device talks to the public broker
-`broker.hivemq.com`, and your local Mosquitto **bridges** only this device's topics to the
-secured local broker that the backend, panel and advisor use:
+`test.mosquitto.org`, and your local Mosquitto **bridges** only this device's topics to the
+secured local broker that the backend, panel and advisor use. The bridge uses the existing
+local demo device account for its local topic permissions:
 
 ```
 python run.py system --wokwi
@@ -63,10 +64,14 @@ device minute. Set both to `1` for real time (the product).
   the soil): Wokwi's virtual ADC may use a different full-scale voltage. Set `"adcRef": "3.3"`
   on the soil chip in `diagram.json`, or run the calibration wizard (above).
 - **`MQTT connect failed`**: the public broker may be down or blocked. Use another one in
-  both places: `MQTT_HOST` in `sketch.ino` and `python run.py system --wokwi --public-broker test.mosquitto.org`.
+  both places: `MQTT_HOST` in `sketch.ino` and `python run.py system --wokwi --public-broker broker.hivemq.com` (set `MQTT_HOST` to the same host).
 - **Two people use the same project**: change `DEVICE_ID` in `sketch.ino` and start with
   `python run.py system --wokwi --id <the new id>`.
 - **Nothing on the panel, but MQTT connected**: the PC must be able to reach the public broker
   on port 1883 (some university networks block it; try a phone hotspot).
 - The simulation may run slower than real time on the free plan. The device clock follows the
   simulated time, so nothing breaks; it only takes longer.
+
+## 5. Manual verification (13 December 2026)
+
+The Wokwi firmware compiled and ran, the OLED displayed the sensor readings, and the local panel received telemetry for `t21-mt7q4x` after switching to `test.mosquitto.org` with the local bridge credentials configured. The readings matched (41% moisture, 22 °C, 50% RH, 899 lux). See `../evidence/`. The two changes were not isolated experimentally. This verifies inbound telemetry, not full bidirectional or offline Wokwi operation.
