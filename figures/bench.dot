@@ -1,0 +1,21 @@
+digraph B {
+  graph [rankdir=LR, fontname="Carlito", fontsize=10, nodesep=0.35, ranksep=0.55, dpi=200, pad=0.1];
+  node  [shape=box, style="rounded,filled", fontname="Carlito", fontsize=10, color="#666666", penwidth=0.8];
+  edge  [fontname="Carlito", fontsize=8.5, color="#444444", arrowsize=0.6];
+  inj [label="Fault / outage\ninjector", fillcolor="#eeeeee"];
+  scen [label="Scenario + seed\n3 profiles × 3 rooms\n14 days, dt = 2 s", fillcolor="#eeeeee"];
+  model [label="Plant-soil model\n(FAO-56 balance)", fillcolor="#dcefdc"];
+  probe [label="Probe + ADC model\ncalibration error, noise", fillcolor="#dcefdc"];
+  pump [label="Pump model\nwater = t_on × flow", fillcolor="#dcefdc"];
+  core [label="libsaksi.so\nfirmware core (C++)\nsame source as ESP32", fillcolor="#d6e7fb"];
+  log [label="Metrics + logs\nresults/*.json", fillcolor="#eeeeee"];
+  scen -> model;
+  model -> probe [label="true W"];
+  probe -> core [label="raw ADC"];
+  core -> pump [label="relay t_on (ms)"];
+  pump -> model [label="water (ml)"];
+  inj -> probe [label="sensor faults"];
+  inj -> core [label="float, link state"];
+  core -> log;
+  { rank=same; probe; pump; }
+}

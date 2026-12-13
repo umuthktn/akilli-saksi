@@ -1,0 +1,84 @@
+{
+ "speed": 240,
+ "checks": {
+  "telemetry_reaches_backend": {
+   "ok": true,
+   "seconds": 0.5160520076751709
+  },
+  "watering_dose_event": {
+   "ok": true,
+   "seconds": 2.0105373859405518
+  },
+  "probe_out_E5_lock": {
+   "ok": true,
+   "seconds": 15.05746340751648
+  },
+  "lock_saved_in_flash": {
+   "ok": true,
+   "lock_fault": 5
+  },
+  "lock_kept_after_restart": {
+   "ok": true
+  },
+  "panel_reset_releases_lock": {
+   "ok": true,
+   "seconds": 0.5030498504638672
+  },
+  "replayed_command_ignored": {
+   "ok": true
+  },
+  "tank_low_E3": {
+   "ok": true,
+   "seconds": 0.5029189586639404
+  },
+  "refill_resumes": {
+   "ok": true,
+   "seconds": 0.5034162998199463
+  },
+  "profile_change_confirmed": {
+   "ok": true,
+   "seconds": 0.5026383399963379
+  },
+  "invalid_band_refused": {
+   "ok": true,
+   "message": "The band must be inside 5-95 % and at least 20 points wide."
+  },
+  "offline_shown_within_30s": {
+   "ok": true,
+   "seconds": 27.7
+  },
+  "buffer_replayed_no_gap": {
+   "ok": true,
+   "replayed": 156,
+   "gaps": []
+  },
+  "advisor_suggestion": {
+   "ok": true,
+   "types": [
+    "relocate_temp",
+    "humidity"
+   ],
+   "text": "Mean temperature was 29.0 \u00b0C; the fern profile range is 15-26 \u00b0C."
+  },
+  "suggestion_approve": {
+   "ok": true
+  },
+  "broker_latency_under_3s": {
+   "ok": true,
+   "n": 1293,
+   "p50_ms": 0.89794921875,
+   "p95_ms": 1.28076171875,
+   "max_ms": 4.71484375,
+   "within_3s": 1.0
+  },
+  "history_14_days": {
+   "ok": true,
+   "days_returned": 14.0,
+   "sent": 2305,
+   "stored_days_after_retention": 15.0
+  }
+ },
+ "passed": 17,
+ "total": 17,
+ "date": "2026-12-13"
+}

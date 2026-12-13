@@ -1,0 +1,10 @@
+{
+  "name": "Soil pot (Akilli Saksi)",
+  "author": "Team 21",
+  "pins": ["VCC", "GND", "PROBE", "PUMP", "FLOAT", "REFILL"],
+  "controls": [
+    { "id": "dryingSpeed", "label": "Drying speed (x)", "type": "range", "min": 1, "max": 50, "step": 1 },
+    { "id": "probePosition", "label": "Probe: 0 soil, 1 air, 2 water", "type": "range", "min": 0, "max": 2, "step": 1 },
+    { "id": "roomLoss", "label": "Room water loss (ml/day)", "type": "range", "min": 20, "max": 150, "step": 5 }
+  ]
+}

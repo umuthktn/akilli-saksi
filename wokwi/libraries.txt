@@ -1,0 +1,5 @@
+# Wokwi Library Manager list (wokwi.com reads this file)
+PubSubClient
+Adafruit SSD1306
+Adafruit GFX Library
+DHT sensor library for ESPx

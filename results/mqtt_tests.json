@@ -1,0 +1,58 @@
+{
+ "broker": "mosquitto version 2.0.18",
+ "acl": {
+  "attempts": 10,
+  "ai_to_ayar_received_by_device": 0,
+  "panel_to_ayar_received_by_device": 10,
+  "ai_to_oneri_received_by_panel": 10,
+  "puback_reason_ai_ayar": [
+   135
+  ],
+  "puback_reason_ai_oneri": [
+   0
+  ]
+ },
+ "commands": {
+  "ayar_retained_redelivered_on_connect": 1,
+  "komut_received_while_connected": 1,
+  "komut_replayed_after_reconnect": 0,
+  "ai_komut_attempts": 10,
+  "ai_komut_received_by_device": 0,
+  "ai_komut_reason_codes": [
+   135
+  ]
+ },
+ "latency": {
+  "n": 100,
+  "p50_ms": 0.6797313690185547,
+  "p95_ms": 0.9744167327880859,
+  "max_ms": 1.3322830200195312,
+  "payload_bytes": 114
+ },
+ "lwt": [
+  {
+   "trial": 1,
+   "detected": true,
+   "seconds_from_last_packet": 26.252232789993286,
+   "stop_delay_s": 0.00036334991455078125
+  },
+  {
+   "trial": 2,
+   "detected": true,
+   "seconds_from_last_packet": 25.648712396621704,
+   "stop_delay_s": 0.00016951560974121094
+  },
+  {
+   "trial": 3,
+   "detected": true,
+   "seconds_from_last_packet": 25.651649475097656,
+   "stop_delay_s": 0.00011491775512695312
+  },
+  {
+   "trial": 4,
+   "detected": true,
+   "seconds_from_last_packet": 25.65217351913452,
+   "stop_delay_s": 0.0001468658447265625
+  }
+ ]
+}

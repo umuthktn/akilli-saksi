@@ -1,0 +1,25 @@
+{
+ "test": "T6 panel delay: device -> broker -> backend -> panel (Chrome), localhost",
+ "conditions": {
+  "device": "virtual device (same device code as the ESP32)",
+  "speed": 1000,
+  "telemetry_per_s": 16.666666666666668,
+  "panel_open_s": 240,
+  "browser": "Chrome (headless)",
+  "machine": "Linux, 2 CPU cores (Anthropic cloud workspace)"
+ },
+ "broker": {
+  "n": 4135,
+  "p50_ms": 1.579833984375,
+  "p95_ms": 1.919677734375,
+  "max_ms": 9.070556640625,
+  "within_3s": 1.0
+ },
+ "panel": {
+  "n": 3980,
+  "p50_ms": 4.0,
+  "p95_ms": 6.0,
+  "max_ms": 29.0,
+  "within_3s": 1.0
+ }
+}

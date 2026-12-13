@@ -1,0 +1,18 @@
+digraph F {
+  graph [rankdir=TB, fontname="Carlito", fontsize=12, nodesep=0.9, ranksep=0.7, dpi=200, pad=0.1];
+  node  [fontname="Carlito", fontsize=13, color="#666666", penwidth=0.9, style=filled];
+  edge  [fontname="Carlito", fontsize=11.5, color="#444444", arrowsize=0.7];
+  start [shape=point, width=0.12, color="#444444"];
+  IDLE [shape=box, style="rounded,filled", fillcolor="#d6e7fb", label="IDLE\nmonitor W every 10 s"];
+  SOAK [shape=box, style="rounded,filled", fillcolor="#d6e7fb", label="SOAKING\npump off, wait 20 min"];
+  LOCK [shape=box, style="rounded,filled", fillcolor="#fbd9d9", label="LOCKED (safe state)\npump disabled, fault code\nevent on saksi/{id}/olay\nOLED shows the code"];
+  start -> IDLE;
+  IDLE -> SOAK [label="  W ≤ lower + 3, W < upper,\n  tank OK → dose 35 ml\n  (relay on 2.1 s)"];
+  SOAK -> SOAK [label="soak over and\nW < fill target (upper − 12)\n→ next dose"];
+  SOAK -> IDLE [label="soak over and\nW ≥ fill target"];
+  IDLE -> LOCK [label="raw < 100 (×3) | outside\nwindow (×3) | 10 identical\nraw | tank low"];
+  SOAK -> LOCK [label="same faults, or 3 doses with\nrise < 3.75 points\n(no response)"];
+  LOCK -> IDLE [label="user reset on panel\n(tank low: clears\nwhen refilled)", style=dashed];
+  { rank=same; IDLE; }
+  { rank=same; SOAK; }
+}

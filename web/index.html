@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akıllı Saksı</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231f6f4a' d='M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f6f3; --card: #ffffff; --ink: #1d2a24; --ink2: #5b6b63; --line: #e3e8e4;
+    --ok: #2e7d32; --ok-bg: #e8f3e8; --dry: #b45309; --dry-bg: #fdf1e2; --wet: #1d5fa8; --wet-bg: #e6eff9;
+    --bad: #b3261e; --bad-bg: #fbe9e7; --accent: #1f6f4a; --band: rgba(46,125,50,0.10); --series: #1d5fa8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--bg);
+         color: var(--ink); font-size: 15px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: var(--card);
+           border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 19px; margin: 0; letter-spacing: .2px; }
+  header .sub { color: var(--ink2); font-size: 13px; }
+  .grow { flex: 1; }
+  .badge { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: #eef1ef; color: var(--ink2);
+           display: inline-flex; align-items: center; gap: 6px; }
+  .badge.on { background: var(--ok-bg); color: var(--ok); } .badge.off { background: var(--bad-bg); color: var(--bad); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  select, button { font: inherit; }
+  main { max-width: 1120px; margin: 0 auto; padding: 18px; display: grid; gap: 14px;
+         grid-template-columns: repeat(12, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--ink2); margin: 0 0 10px;
+             font-weight: 600; }
+  .span12 { grid-column: span 12; } .span8 { grid-column: span 8; } .span4 { grid-column: span 4; }
+  .span6 { grid-column: span 6; } .span3 { grid-column: span 3; }
+  @media (max-width: 860px) { .span8, .span4, .span6, .span3 { grid-column: span 12; } }
+  @media (max-width: 520px) { .big { font-size: 21px; } .word { font-size: 26px; } main { padding: 12px; gap: 12px; }
+    .status .icon { width: 64px; height: 64px; border-radius: 16px; } .status .icon svg { width: 36px; height: 36px; } }
+  .status { display: flex; gap: 18px; align-items: center; }
+  .status .icon { width: 84px; height: 84px; border-radius: 20px; display: grid; place-items: center; flex: none; }
+  .status.ok .icon { background: var(--ok-bg); color: var(--ok); }
+  .status.dry .icon { background: var(--dry-bg); color: var(--dry); }
+  .status.wet .icon { background: var(--wet-bg); color: var(--wet); }
+  .status.unknown .icon { background: #eef1ef; color: var(--ink2); }
+  .word { font-size: 30px; font-weight: 700; line-height: 1.1; }
+  .status.ok .word { color: var(--ok); } .status.dry .word { color: var(--dry); } .status.wet .word { color: var(--wet); }
+  .big { font-size: 26px; font-weight: 650; }
+  .muted { color: var(--ink2); font-size: 13px; }
+  .age { color: var(--ink2); font-size: 12px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+  .kv b { font-weight: 600; }
+  button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 12px; cursor: pointer;
+           color: var(--ink); }
+  button:hover { border-color: #b9c4be; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .alert { display: flex; gap: 14px; align-items: center; border-radius: 12px; padding: 12px 16px; border: 1px solid;
+           grid-column: span 12; }
+  .alert.lock { background: var(--bad-bg); border-color: #f0c2bd; }
+  .alert.warn { background: var(--dry-bg); border-color: #f1d3ac; }
+  .alert .t { font-weight: 650; } .alert .grow { min-width: 200px; }
+  .tank { height: 10px; background: #eef1ef; border-radius: 6px; overflow: hidden; margin: 8px 0 4px; }
+  .tank > div { height: 100%; background: var(--wet); border-radius: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; padding: 5px 12px; }
+  .seg button.sel { background: var(--ink); color: #fff; }
+  #chart { width: 100%; height: 260px; display: block; }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink2); margin-top: 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12.5px;
+         padding: 6px 9px; border-radius: 6px; display: none; z-index: 5; }
+  .sugg { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .sugg .why { color: var(--ink2); font-size: 13px; margin: 6px 0 10px; }
+  ul.ev { list-style: none; margin: 0; padding: 0; max-height: 270px; overflow: auto; font-size: 13.5px; }
+  ul.ev li { padding: 6px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; }
+  ul.ev li span:first-child { color: var(--ink2); min-width: 92px; }
+  .demo { border-style: dashed; background: #fbfcfb; }
+  .demo .row { margin: 6px 0; } .demo .lbl { width: 96px; color: var(--ink2); font-size: 13px; }
+  .wiz { background: #f6f8f6; border-radius: 10px; padding: 12px; margin-top: 10px; display: none; }
+  .msg { font-size: 13px; margin-top: 8px; min-height: 18px; }
+  .empty { color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1f6f4a" d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z"/></svg>
+  <div><h1>Akıllı Saksı</h1><div class="sub" id="plantline">Smart plant pot</div></div>
+  <div class="grow"></div>
+  <select id="devsel" aria-label="Device" style="display:none"></select>
+  <span class="badge" id="speed" style="display:none"></span>
+  <span class="badge" id="online"><span class="dot"></span><span>Connecting…</span></span>
+</header>
+
+<main id="main">
+  <div id="alerts" style="display:contents"></div>
+
+  <section class="card span6">
+    <h2>Plant status</h2>
+    <div class="status unknown" id="status">
+      <div class="icon" id="statusIcon"></div>
+      <div>
+        <div class="word" id="word">Waiting for data</div>
+        <div class="big" id="wval"></div>
+        <div class="muted" id="band"></div>
+        <div class="muted" id="statetext"></div>
+        <div class="age" id="wage"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card span3">
+    <h2>Water left</h2>
+    <div class="big" id="days">–</div>
+    <div class="tank"><div id="tankbar" style="width:0%"></div></div>
+    <div class="muted" id="tankml"></div>
+    <div class="row" style="margin-top:10px"><button id="refill">I refilled it</button></div>
+  </section>
+
+  <section class="card span3">
+    <h2>Last watering</h2>
+    <div class="big" id="lastdose">–</div>
+    <div class="muted" id="today"></div>
+    <h2 style="margin-top:14px">Room</h2>
+    <div class="kv"><span>Temperature</span><b id="temp">–</b><span>Humidity</span><b id="rh">–</b>
+      <span>Light</span><b id="light">–</b></div>
+    <div class="age" id="roomage"></div>
+  </section>
+
+  <section class="card span8">
+    <div class="row"><h2 style="margin:0">Soil moisture history</h2><div class="grow"></div>
+      <div class="seg" id="range"><button data-d="1">24 h</button><button data-d="14" class="sel">14 days</button></div></div>
+    <svg id="chart" role="img" aria-label="Soil moisture over time"></svg>
+    <div class="legend"><span><i style="background:var(--band);border:1px solid #9ccc9f"></i>Target band</span>
+      <span><i style="background:var(--series);height:3px"></i>Soil moisture W</span>
+      <span><i style="background:#7a8a82;width:2px;height:10px"></i>Watering (35 ml)</span></div>
+  </section>
+
+  <section class="card span4">
+    <h2>Suggestions</h2>
+    <div id="sugg"><div class="empty">No suggestions. The advisor looks at the last 7 days and only suggests; nothing changes unless you press Approve.</div></div>
+  </section>
+
+  <section class="card span6">
+    <h2>Plant profile and calibration</h2>
+    <div class="row">
+      <select id="profile" aria-label="Plant profile">
+        <option value="succulent">Succulent (cactus, aloe) – 15-50 %</option>
+        <option value="pothos">Pothos and similar foliage – 35-75 %</option>
+        <option value="fern">Fern (moisture-loving) – 55-90 %</option>
+      </select>
+      <button class="primary" id="saveprofile">Save profile</button>
+      <button id="startwiz">Calibrate probe…</button>
+    </div>
+    <div class="wiz" id="wiz">
+      <div id="wizstep"></div>
+      <div class="row" style="margin-top:8px"><button class="primary" id="wizbtn">Capture</button><button id="wizcancel">Cancel</button></div>
+    </div>
+    <div class="msg" id="setmsg"></div>
+  </section>
+
+  <section class="card span6">
+    <h2>Recent events</h2>
+    <ul class="ev" id="events"><li class="empty">No events yet.</li></ul>
+  </section>
+
+  <section class="card span12 demo" id="demo" style="display:none">
+    <h2>Demo controls (virtual device only)</h2>
+    <div class="muted" style="margin-bottom:6px">These change the simulated world around the device, not the device itself.</div>
+    <div class="row"><span class="lbl">Drying</span><button data-sim='{"dry":1}'>Normal</button><button data-sim='{"dry":20}'>Dry 20× faster</button></div>
+    <div class="row"><span class="lbl">Probe</span><button data-sim='{"probe":"soil"}'>In the soil</button><button data-sim='{"probe":"air"}'>Pull it out</button><button data-sim='{"probe":"water"}'>In a glass of water</button></div>
+    <div class="row"><span class="lbl">Tank</span><button data-sim='{"tank":"empty"}'>Empty it</button><button data-sim='{"tank":"refill"}'>Refill it</button></div>
+    <div class="row"><span class="lbl">Room</span><button data-sim='{"room":"normal"}'>Normal</button><button data-sim='{"room":"hot_dry"}'>Hot and dry</button><button data-sim='{"room":"cool_humid"}'>Cool and humid</button></div>
+    <div class="row"><span class="lbl">Network</span><button data-sim='{"wifi":false}'>Wi-Fi off</button><button data-sim='{"wifi":true}'>Wi-Fi on</button></div>
+    <div class="row"><span class="lbl">Device</span><button data-sim='{"restart":true}'>Restart (power cut)</button></div>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let dev = null, S = null, fetchedAt = 0, hist = null, days = 14, wiz = null;
+const lat = [];
+
+const ICONS = {
+  ok: '<svg width="46" height="46" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z"/><path d="M9 13.2l2 2 4-4.2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  dry: '<svg width="46" height="46" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3C9 7 6.5 9.5 6.5 13.2a5.5 5.5 0 0 0 11 0C17.5 9.5 15 7 12 3z"/><path d="M12 9v5M12 16.6v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  wet: '<svg width="46" height="46" viewBox="0 0 24 24"><path fill="currentColor" d="M8 3C6 6 4 8 4 10.5a4 4 0 0 0 8 0C12 8 10 6 8 3zM16 9c-2 3-4 5-4 7.5a4 4 0 0 0 8 0C20 14 18 12 16 9z"/></svg>',
+  unknown: '<svg width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 15.6v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const WORDS = { ok: "OK", dry: "Dry", wet: "Wet", unknown: "No reading" };
+const STATES = { idle: "Waiting; the device waters when the soil reaches the lower limit",
+                 soaking: "Watering: letting the last 35 ml soak in", locked: "Watering stopped: see the alert above" };
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" },
+                                                          body: JSON.stringify(Object.assign({ id: dev }, body)) });
+  return r.json();
+}
+function devNow() { return S && S.device_now ? S.device_now + (Date.now() - fetchedAt) / 1000 * (S.speed || 1) : null; }
+function ago(t) {
+  const n = devNow(); if (!n || t == null) return "–";
+  let s = Math.max(0, n - t);
+  if (s < 90) return Math.round(s) + " s ago";
+  if (s < 5400) return Math.round(s / 60) + " min ago";
+  if (s < 172800) return (s / 3600).toFixed(1) + " h ago";
+  return (s / 86400).toFixed(1) + " days ago";
+}
+function clock(t) { const d = new Date(t * 1000); return d.toLocaleDateString([], { day: "2-digit", month: "short" }) + " " +
+                    d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+
+async function loadDevices() {
+  const list = await api("/api/devices");
+  const sel = $("devsel");
+  if (list.length > 1) { sel.style.display = ""; sel.innerHTML = list.map(d => `<option>${d}</option>`).join(""); }
+  if (!dev && list.length) dev = list[0];
+  if (dev) sel.value = dev;
+}
+
+async function refresh() {
+  if (!dev) { await loadDevices(); if (!dev) return; }
+  S = await api("/api/state?id=" + encodeURIComponent(dev)); fetchedAt = Date.now();
+  render();
+}
+
+function render() {
+  const t = S.telemetry;
+  const on = $("online");
+  on.className = "badge " + (S.online ? "on" : "off");
+  on.lastElementChild.textContent = S.online ? "Online" : "Offline";
+  if (S.speed > 1) { $("speed").style.display = ""; $("speed").textContent = `Demo speed: 1 s = ${S.speed} s`; }
+  $("demo").style.display = S.sim ? "" : "none";
+  if (!t) return;
+  $("plantline").textContent = `Device ${S.dev} · profile ${t.profile}`;
+  const st = S.status || "unknown";
+  $("status").className = "status " + st;
+  $("statusIcon").innerHTML = ICONS[st];
+  $("word").textContent = WORDS[st];
+  // The probe can read outside 0-100 % (in air, in water, wrong calibration): say what that means.
+  $("wval").textContent = t.w == null ? "–" : t.w < -2 ? "Probe reads below 0 % (in air?)"
+                        : t.w > 102 ? "Probe reads above 100 % (in water?)" : `Soil moisture ${t.w.toFixed(0)} %`;
+  $("band").textContent = `Target ${t.lower.toFixed(0)}-${t.upper.toFixed(0)} % for ${t.profile}`;
+  $("statetext").textContent = STATES[t.state] || "";
+  $("wage").textContent = "Updated " + ago(t.t);
+  const w = S.water || {};
+  $("days").textContent = w.days_left == null ? "–" : (w.days_left > 60 ? "> 60 days" : w.days_left.toFixed(1) + " days");
+  $("tankbar").style.width = Math.max(0, Math.min(100, 100 * (w.tank_ml || 0) / 2500)) + "%";
+  $("tankml").textContent = t.tank ? `about ${Math.round(w.tank_ml)} ml of 2500 ml · uses ${Math.round(w.use_ml_day || 0)} ml/day`
+                                   : "Tank empty: refill it";
+  $("lastdose").textContent = S.last_dose_t ? ago(S.last_dose_t) : "not yet";
+  $("today").textContent = `${t.doses_24h} doses in the last 24 h (${t.doses_24h * 35} ml)`;
+  $("temp").textContent = t.temp.toFixed(1) + " °C"; $("rh").textContent = t.rh.toFixed(0) + " %";
+  $("light").textContent = Math.round(t.light) + " lux";
+  $("roomage").textContent = "Updated " + ago(t.t);
+  if (document.activeElement !== $("profile")) $("profile").value = t.profile;
+  // alerts
+  $("alerts").innerHTML = (S.alerts || []).map(a => `
+    <div class="alert ${a.code.startsWith("E") ? "lock" : "warn"}" role="alert">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="${a.code.startsWith("E") ? "#b3261e" : "#b45309"}" d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
+      <div class="grow"><div class="t">${a.title}</div><div class="muted">${a.text}. ${a.action}.</div></div>
+      ${a.reset ? '<button class="danger" data-reset>Reset</button>' : ""}
+    </div>`).join("");
+  document.querySelectorAll("[data-reset]").forEach(b => b.onclick = async () => {
+    b.disabled = true; await api("/api/reset", {}); setTimeout(refresh, 600);
+  });
+  if (wiz) wizUpdate();
+}
+
+async function loadHistory() {
+  if (!dev) return;
+  hist = await api(`/api/history?id=${encodeURIComponent(dev)}&days=${days}`);
+  drawChart();
+}
+
+function drawChart() {
+  const svg = $("chart"); const W = svg.clientWidth || 700, H = 260;
+  const m = { l: 38, r: 10, t: 10, b: 28 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  if (!hist || !hist.t.length) { svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#5b6b63" font-size="14">No data yet</text>`; return; }
+  const t1 = hist.t_end, t0 = t1 - hist.days * 86400;
+  const x = v => m.l + (v - t0) / (t1 - t0) * (W - m.l - m.r);
+  const y = v => m.t + (1 - Math.max(0, Math.min(100, v)) / 100) * (H - m.t - m.b);
+  let s = "";
+  [0, 25, 50, 75, 100].forEach(g => s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="#e3e8e4"/>
+    <text x="${m.l - 6}" y="${y(g) + 4}" text-anchor="end" font-size="11" fill="#5b6b63">${g}%</text>`);
+  s += `<rect x="${m.l}" width="${W - m.l - m.r}" y="${y(hist.upper)}" height="${y(hist.lower) - y(hist.upper)}" fill="rgba(46,125,50,0.10)"/>`;
+  const step = hist.days > 2 ? 86400 : 6 * 3600;
+  for (let g = Math.ceil(t0 / step) * step; g <= t1; g += step) {
+    const d = new Date(g * 1000);
+    const lab = hist.days > 2 ? d.toLocaleDateString([], { day: "2-digit", month: "short" }) : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    s += `<line x1="${x(g)}" x2="${x(g)}" y1="${H - m.b}" y2="${H - m.b + 4}" stroke="#9aa8a1"/>`;
+    if (hist.days <= 2 || Math.round((g - t0) / step) % Math.ceil(hist.days / 7) === 0)
+      s += `<text x="${x(g)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#5b6b63">${lab}</text>`;
+  }
+  hist.doses.forEach(d => { if (d >= t0) s += `<line x1="${x(d)}" x2="${x(d)}" y1="${H - m.b - 8}" y2="${H - m.b}" stroke="#7a8a82" stroke-width="1.2"/>`; });
+  let p = "", pen = false;
+  hist.t.forEach((tt, i) => { const v = hist.w[i]; if (v == null) { pen = false; return; }
+    p += (pen ? "L" : "M") + x(tt).toFixed(1) + " " + y(v).toFixed(1); pen = true; });
+  s += `<path d="${p}" fill="none" stroke="#1d5fa8" stroke-width="2" stroke-linejoin="round"/>`;
+  s += `<line id="cross" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="#1d2a24" stroke-dasharray="3 3" visibility="hidden"/>
+        <circle id="cdot" r="4.5" fill="#1d5fa8" stroke="#fff" stroke-width="2" visibility="hidden"/>
+        <rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" id="hit"/>`;
+  svg.innerHTML = s;
+  const tip = $("tip");
+  $("hit").onmousemove = ev => {
+    const r = svg.getBoundingClientRect(); const tx = t0 + (ev.clientX - r.left - m.l) / (W - m.l - m.r) * (t1 - t0);
+    let best = 0; hist.t.forEach((tt, i) => { if (Math.abs(tt - tx) < Math.abs(hist.t[best] - tx)) best = i; });
+    const v = hist.w[best]; if (v == null) return;
+    $("cross").setAttribute("x1", x(hist.t[best])); $("cross").setAttribute("x2", x(hist.t[best]));
+    $("cross").setAttribute("visibility", "visible");
+    $("cdot").setAttribute("cx", x(hist.t[best])); $("cdot").setAttribute("cy", y(v)); $("cdot").setAttribute("visibility", "visible");
+    tip.style.display = "block"; tip.style.left = (ev.clientX + 12) + "px"; tip.style.top = (ev.clientY - 30) + "px";
+    tip.textContent = `${clock(hist.t[best])} · W ${v.toFixed(1)} %`;
+  };
+  $("hit").onmouseleave = () => { tip.style.display = "none"; $("cross").setAttribute("visibility", "hidden"); $("cdot").setAttribute("visibility", "hidden"); };
+}
+
+async function loadEvents() {
+  if (!dev) return;
+  const ev = await api("/api/events?id=" + encodeURIComponent(dev));
+  const name = e => ({ dose: "Watered 35 ml", fault: `Locked: ${["", "E1 sensor disconnected", "E2 out of range", "E3 tank low", "E4 sensor stuck", "E5 no response to watering"][e.code] || "fault " + e.code}`,
+    refill: "Tank refilled (float switch)", lock_reset: "Lock released from the panel", cap_warning: "Daily limit reached",
+    settings: `Settings applied: ${e.profile} ${Math.round(e.lower)}-${Math.round(e.upper)} %`, boot: e.code ? `Device started; lock E${e.code} kept from flash` : "Device started",
+    settings_rejected: "Settings rejected by the device", command_ignored: "Repeated command ignored" }[e.type] || e.type);
+  $("events").innerHTML = ev.length ? ev.map(e => `<li><span>${ago(e.t)}</span><span>${name(e)}</span></li>`).join("") : '<li class="empty">No events yet.</li>';
+}
+
+async function loadSuggestions() {
+  if (!dev) return;
+  const list = await api("/api/suggestions?id=" + encodeURIComponent(dev));
+  $("sugg").innerHTML = list.length ? list.map(s => `<div class="sugg"><div><b>${s.text}</b></div>
+      <div class="why">Why: ${s.rationale}</div>
+      <div class="row"><button class="primary" data-ap="${s.sid}">${s.type === "threshold_change" ? "Approve change" : "OK, I'll do it"}</button>
+      <button data-dis="${s.sid}">Dismiss</button></div></div>`).join("")
+    : '<div class="empty">No suggestions. The advisor looks at the last 7 days and only suggests; nothing changes unless you press Approve.</div>';
+  document.querySelectorAll("[data-ap]").forEach(b => b.onclick = async () => { await api("/api/approve", { sid: +b.dataset.ap }); loadSuggestions(); });
+  document.querySelectorAll("[data-dis]").forEach(b => b.onclick = async () => { await api("/api/dismiss", { sid: +b.dataset.dis }); loadSuggestions(); });
+}
+
+// ---- calibration wizard: two-point, probe in air then in water ----
+function wizUpdate() {
+  const t = S && S.telemetry;
+  if (wiz.step === 0) $("wizstep").innerHTML = "<b>Step 1 of 2.</b> Hold the clean, dry probe in the air. Wait until the reading is steady, then press Capture.";
+  else $("wizstep").innerHTML = `<b>Step 2 of 2.</b> Put the probe in a glass of water up to the marked line, then press Capture. (Air: ${wiz.air})`;
+  if (t) $("wizstep").innerHTML += `<div class="muted" style="margin-top:6px">Current raw reading: ${t.raw} · ${ago(t.t)}</div>`;
+}
+$("startwiz").onclick = () => { wiz = { step: 0 }; $("wiz").style.display = "block"; wizUpdate(); };
+$("wizcancel").onclick = () => { wiz = null; $("wiz").style.display = "none"; };
+$("wizbtn").onclick = async () => {
+  const raw = S && S.telemetry && S.telemetry.raw; if (!raw) return;
+  if (wiz.step === 0) { wiz.air = raw; wiz.step = 1; wizUpdate(); return; }
+  const r = await api("/api/settings", { adc_air: wiz.air, adc_water: raw });
+  $("setmsg").textContent = r.ok ? `Calibration saved: air ${wiz.air}, water ${raw}. Put the probe back in the soil.` : r.result;
+  wiz = null; $("wiz").style.display = "none";
+};
+$("saveprofile").onclick = async () => {
+  const r = await api("/api/settings", { profile: $("profile").value });
+  $("setmsg").textContent = r.ok ? `Saved: ${r.result.profile}, target ${r.result.lower}-${r.result.upper} %. The device confirms it in the events list.` : r.result;
+};
+$("refill").onclick = async () => { await api("/api/refill", {}); refresh(); };
+document.querySelectorAll("[data-sim]").forEach(b => b.onclick = () => api("/api/sim", JSON.parse(b.dataset.sim)).then(() => setTimeout(refresh, 500)));
+document.querySelectorAll("#range button").forEach(b => b.onclick = () => {
+  days = +b.dataset.d; document.querySelectorAll("#range button").forEach(x => x.classList.toggle("sel", x === b)); loadHistory(); });
+$("devsel").onchange = () => { dev = $("devsel").value; refresh(); loadHistory(); loadEvents(); loadSuggestions(); };
+
+// ---- live updates (server-sent events) ----
+let pending = false;
+function soon(fn, ms) { if (pending) return; pending = true; setTimeout(() => { pending = false; fn(); }, ms); }
+const es = new EventSource("/api/stream");
+es.onmessage = ev => {
+  const m = JSON.parse(ev.data);
+  if (!dev) { dev = m.dev; loadDevices(); }
+  if (m.dev !== dev) return;
+  if (m.kind === "telemetri") {
+    if (S && S.telemetry && !m.data.replay) {        // show the new values at once
+      S.telemetry = Object.assign({}, S.telemetry, m.data, { recv: m.recv_ms / 1000 });
+      S.device_now = m.data.t; fetchedAt = Date.now();
+      const st = m.data.w == null ? "unknown" : (m.data.w < m.data.lower ? "dry" : (m.data.w > m.data.upper ? "wet" : "ok"));
+      S.status = st; render();
+      if (m.data.sent) { lat.push(Date.now() - m.data.sent); if (lat.length >= 20) api("/api/latency", { panel_ms: lat.splice(0) }); }
+      if (hist) { hist.t.push(m.data.t); hist.w.push(m.data.w); hist.t_end = m.data.t; if (hist.t.length % 10 === 0) drawChart(); }
+    }
+    soon(refresh, 1500);
+  } else if (m.kind === "olay") { loadEvents(); refresh(); if (m.data.type === "dose" && hist) { hist.doses.push(m.data.t); drawChart(); } }
+  else if (m.kind === "oneri") loadSuggestions();
+  else refresh();
+};
+setInterval(() => { if (S) render(); }, 5000);
+setInterval(loadHistory, 60000);
+window.onresize = drawChart;
+(async () => { await loadDevices(); await refresh(); loadHistory(); loadEvents(); loadSuggestions(); })();
+</script>
+</body>
+</html>

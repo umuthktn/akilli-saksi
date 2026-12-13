@@ -1,0 +1,39 @@
+digraph G {
+  graph [rankdir=TB, fontname="Carlito", fontsize=13, nodesep=0.25, ranksep=0.45, pad=0.1, dpi=200, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Carlito", fontsize=13, color="#666666", penwidth=0.8];
+  edge  [fontname="Carlito", fontsize=11, color="#444444", arrowsize=0.6];
+
+  subgraph cluster_test { label="Test bench (not part of the product)"; style="rounded,dashed"; color="#999999"; fontsize=12;
+    sim   [label="Python plant-soil model\n+ fault / outage scripts (F10)", fillcolor="#dcefdc"];
+  }
+  subgraph cluster_dev { label="Device: ESP32, virtual in Wokwi"; style="rounded"; color="#999999"; fontsize=12;
+    probe [label="Capacitive probe\n+ 1 MΩ pull-down (F1)", fillcolor="#fde3d3"];
+    env   [label="DHT22 + LDR\n(F2)", fillcolor="#fde3d3"];
+    flt   [label="Float switch\n(tank low)", fillcolor="#fde3d3"];
+    pwr   [label="5 V 2 A adapter\n(F11)", fillcolor="#fde3d3"];
+    fw    [label="Embedded firmware (C++)\nF3 filter + calibrate · F4 watering state machine\nF6 faults + safe state · F7 MQTT client + 24 h buffer", fillcolor="#d6e7fb"];
+    relay [label="Relay + pump\n35 ml doses (F5)", fillcolor="#fde3d3"];
+    oled  [label="OLED status\n(R11)", fillcolor="#fde3d3"];
+  }
+  broker [label="Mosquitto broker · MQTT + JSON · per-account ACL", fillcolor="#d6e7fb"];
+  subgraph cluster_user { label="User software"; style="rounded"; color="#999999"; fontsize=12;
+    be    [label="Python backend\nstore + REST API + live push (F8)", fillcolor="#d6e7fb"];
+    panel [label="Web panel (HTML/JS)\nstatus, history, wizard (F8)", fillcolor="#d6e7fb"];
+    ai    [label="AI advisor (F9)\nLLM + rule table, advises only", fillcolor="#dcefdc"];
+  }
+  sim -> probe [label=" W → sensor value", style=dashed];
+  relay -> sim [label=" water (ml)", style=dashed];
+  probe -> fw; env -> fw; flt -> fw; pwr -> fw;
+  fw -> relay [label=" relay 2.1 s"];
+  fw -> oled [label=" I²C"];
+  fw -> broker [label=" telemetri, olay, durum (LWT)"];
+  broker -> fw [label=" ayar"];
+  broker -> be [label=" saksi/#"];
+  be -> broker [label=" ayar (panel account)"];
+  be -> panel [label=" HTTP / SSE", dir=both];
+  broker -> ai [label=" telemetri, olay"];
+  ai -> broker [label=" oneri only"];
+  { rank=same; probe; env; flt; pwr; }
+  { rank=same; relay; oled; }
+  { rank=same; be; ai; }
+}

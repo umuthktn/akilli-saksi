@@ -1,0 +1,23 @@
+# Topic access list (R8). The AI service has its own account and can NOT
+# write saksi/+/ayar (settings, retained) or saksi/+/komut (one-off commands
+# such as reset_lock, never retained).
+user device
+topic write saksi/+/telemetri
+topic write saksi/+/olay
+topic write saksi/+/durum
+topic read saksi/+/ayar
+topic read saksi/+/komut
+topic read sim/#
+
+user panel
+topic read saksi/#
+topic write saksi/+/ayar
+topic write saksi/+/komut
+
+user ai
+topic read saksi/+/telemetri
+topic read saksi/+/olay
+topic write saksi/+/oneri
+
+user sim
+topic readwrite sim/#

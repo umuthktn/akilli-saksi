@@ -1,0 +1,25 @@
+digraph A {
+  graph [rankdir=TB, fontname="Carlito", fontsize=12, nodesep=0.3, ranksep=0.45, dpi=200, pad=0.1, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Carlito", fontsize=13, color="#666666", penwidth=0.8, fillcolor="#d6e7fb"];
+  edge  [fontname="Carlito", fontsize=11, color="#444444", arrowsize=0.6];
+  broker [label="Mosquitto broker (MQTT + ACL)"];
+  subgraph cluster_be { label="Python backend (one process, panel account)"; style=rounded; color="#999999";
+    sub  [label="MQTT subscriber"];
+    pub  [label="Settings publisher\n(after approval only)"];
+    db   [label="SQLite store: 14-day history,\nevents, suggestions + decisions", fillcolor="#eeeeee"];
+    api  [label="REST API + live push (server-sent events)"];
+  }
+  subgraph cluster_ai { label="AI advisor (own process + MQTT account)"; style=rounded; color="#999999";
+    llm  [label="Language model\nproposal + reason", fillcolor="#dcefdc"];
+    rule [label="Rule layer validate()\nrule table V1-V6", fillcolor="#dcefdc"];
+  }
+  ui [label="Web panel (one HTML/JavaScript page, mobile-first): Status · History · Plant profile · Calibration wizard\nReservoir counter · Alerts · Suggestions (Approve / Reject)"];
+  broker -> sub [label=" telemetri, olay,\n durum, oneri"];
+  pub -> broker [label=" saksi/{id}/ayar,\n komut (reset)"];
+  sub -> db; db -> api [dir=both]; api -> pub;
+  api -> ui [label=" JSON over HTTP / SSE;\n approve, profile, 'refilled'", dir=both];
+  broker -> llm [label=" telemetri, olay\n (read only)"];
+  llm -> rule [label=" candidate"];
+  rule -> broker [label=" oneri (conforming only)"];
+  { rank=same; sub; pub; llm; }
+}

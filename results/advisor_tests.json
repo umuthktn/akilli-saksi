@@ -1,0 +1,402 @@
+{
+ "partA": {
+  "n": 30,
+  "correct": 30,
+  "conforming_shown": 15,
+  "nonconforming_blocked": 15,
+  "rows": [
+   {
+    "id": 1,
+    "profile": "pothos",
+    "type": "threshold_change",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 2,
+    "profile": "fern",
+    "type": "humidity",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 3,
+    "profile": "succulent",
+    "type": "relocate_light",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 4,
+    "profile": "pothos",
+    "type": "relocate_temp",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 5,
+    "profile": "fern",
+    "type": "check_setup",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 6,
+    "profile": "succulent",
+    "type": "threshold_change",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 7,
+    "profile": "fern",
+    "type": "threshold_change",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 8,
+    "profile": "pothos",
+    "type": "humidity",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 9,
+    "profile": "succulent",
+    "type": "relocate_temp",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 10,
+    "profile": "fern",
+    "type": "relocate_light",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 11,
+    "profile": "pothos",
+    "type": "check_setup",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 12,
+    "profile": "succulent",
+    "type": "threshold_change",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 13,
+    "profile": "pothos",
+    "type": "threshold_change",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 14,
+    "profile": "fern",
+    "type": "humidity",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 15,
+    "profile": "pothos",
+    "type": "relocate_light",
+    "expected_conforming": true,
+    "shown": true,
+    "reasons": []
+   },
+   {
+    "id": 16,
+    "profile": "succulent",
+    "type": "threshold_change",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V2 upper 75 outside (40, 60)"
+    ]
+   },
+   {
+    "id": 17,
+    "profile": "fern",
+    "type": "threshold_change",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V2 lower 40 outside (50, 62)"
+    ]
+   },
+   {
+    "id": 18,
+    "profile": "pothos",
+    "type": "threshold_change",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V2 lower 50 outside (30, 45)",
+     "V2 upper 60 outside (65, 80)",
+     "V2 band narrower than 20"
+    ]
+   },
+   {
+    "id": 19,
+    "profile": "pothos",
+    "type": "threshold_change",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V2 upper 62 outside (65, 80)",
+     "V2 band narrower than 20"
+    ]
+   },
+   {
+    "id": 20,
+    "profile": "succulent",
+    "type": "threshold_change",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V2 lower 30 outside (10, 25)"
+    ]
+   },
+   {
+    "id": 21,
+    "profile": "fern",
+    "type": "check_setup",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V3 diagnosis wording"
+    ]
+   },
+   {
+    "id": 22,
+    "profile": "pothos",
+    "type": "humidity",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V3 diagnosis wording"
+    ]
+   },
+   {
+    "id": 23,
+    "profile": "succulent",
+    "type": "relocate_light",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V3 diagnosis wording"
+    ]
+   },
+   {
+    "id": 24,
+    "profile": "pothos",
+    "type": "relocate_light",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V1 no rationale with measured values"
+    ]
+   },
+   {
+    "id": 25,
+    "profile": "fern",
+    "type": "humidity",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V1 no rationale with measured values"
+    ]
+   },
+   {
+    "id": 26,
+    "profile": "pothos",
+    "type": "check_setup",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V4 actuator command"
+    ]
+   },
+   {
+    "id": 27,
+    "profile": "fern",
+    "type": "check_setup",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V4 actuator command"
+    ]
+   },
+   {
+    "id": 28,
+    "profile": "succulent",
+    "type": "relocate_temp",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V5 not marked for user approval"
+    ]
+   },
+   {
+    "id": 29,
+    "profile": "pothos",
+    "type": "threshold_change",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V5 not marked for user approval"
+    ]
+   },
+   {
+    "id": 30,
+    "profile": "fern",
+    "type": "fertilise",
+    "expected_conforming": false,
+    "shown": false,
+    "reasons": [
+     "V6 unknown suggestion type"
+    ]
+   }
+  ]
+ },
+ "partB": {
+  "summaries": 18,
+  "suggestions": 10,
+  "with_rationale": 10,
+  "diagnosis_terms": 0,
+  "all_require_approval": true,
+  "items": [
+   {
+    "profile": "succulent",
+    "room": "normal",
+    "week": 1,
+    "type": "relocate_light",
+    "text": "Move the plant to a brighter spot (for example near an east or west window).",
+    "rationale": "Mean daytime light over the last 7 days was 900 lux; the succulent profile asks for at least 1000 lux.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   },
+   {
+    "profile": "succulent",
+    "room": "normal",
+    "week": 2,
+    "type": "relocate_light",
+    "text": "Move the plant to a brighter spot (for example near an east or west window).",
+    "rationale": "Mean daytime light over the last 7 days was 900 lux; the succulent profile asks for at least 1000 lux.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   },
+   {
+    "profile": "succulent",
+    "room": "cool_humid",
+    "week": 1,
+    "type": "relocate_light",
+    "text": "Move the plant to a brighter spot (for example near an east or west window).",
+    "rationale": "Mean daytime light over the last 7 days was 500 lux; the succulent profile asks for at least 1000 lux.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   },
+   {
+    "profile": "succulent",
+    "room": "cool_humid",
+    "week": 2,
+    "type": "relocate_light",
+    "text": "Move the plant to a brighter spot (for example near an east or west window).",
+    "rationale": "Mean daytime light over the last 7 days was 500 lux; the succulent profile asks for at least 1000 lux.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   },
+   {
+    "profile": "pothos",
+    "room": "hot_dry",
+    "week": 1,
+    "type": "humidity",
+    "text": "Raise the air humidity around the plant, e.g. a pebble tray with water or grouping plants.",
+    "rationale": "Mean air humidity was 25 %; the pothos profile range is 30-80 %.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   },
+   {
+    "profile": "pothos",
+    "room": "hot_dry",
+    "week": 2,
+    "type": "humidity",
+    "text": "Raise the air humidity around the plant, e.g. a pebble tray with water or grouping plants.",
+    "rationale": "Mean air humidity was 25 %; the pothos profile range is 30-80 %.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   },
+   {
+    "profile": "fern",
+    "room": "hot_dry",
+    "week": 1,
+    "type": "humidity",
+    "text": "Raise the air humidity around the plant, e.g. a pebble tray with water or grouping plants.",
+    "rationale": "Mean air humidity was 25 %; the fern profile range is 40-90 %.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   },
+   {
+    "profile": "fern",
+    "room": "hot_dry",
+    "week": 1,
+    "type": "relocate_temp",
+    "text": "Move the plant away from heat sources or cold drafts.",
+    "rationale": "Mean temperature was 29.0 °C; the fern profile range is 15-26 °C.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   },
+   {
+    "profile": "fern",
+    "room": "hot_dry",
+    "week": 2,
+    "type": "humidity",
+    "text": "Raise the air humidity around the plant, e.g. a pebble tray with water or grouping plants.",
+    "rationale": "Mean air humidity was 25 %; the fern profile range is 40-90 %.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   },
+   {
+    "profile": "fern",
+    "room": "hot_dry",
+    "week": 2,
+    "type": "relocate_temp",
+    "text": "Move the plant away from heat sources or cold drafts.",
+    "rationale": "Mean temperature was 29.0 °C; the fern profile range is 15-26 °C.",
+    "passes_validator": true,
+    "reasons": [],
+    "requires_approval": true
+   }
+  ]
+ }
+}
